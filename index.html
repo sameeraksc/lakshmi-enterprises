@@ -2,531 +2,722 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Lakshmi Enterprises – Electronics, Vehicles & Parts</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lakshmi Enterprises | Your Gateway to Quality Imports</title>
+  <meta name="description" content="Lakshmi Enterprises imports high-quality electronics, vehicles, and vehicle parts to Sri Lanka, based in Ganemulla." />
+  <meta property="og:title"       content="Lakshmi Enterprises" />
+  <meta property="og:description" content="Your Gateway to Quality Imports – Sri Lanka's trusted partner for electronics, vehicles and vehicle parts." />
+  <meta property="og:type"        content="website" />
 
-    :root {
-      --blue-deep:   #1C3A8A;
-      --blue-mid:    #3D67D6;
-      --blue-light:  #7BA3F5;
-      --blue-pale:   #EEF3FF;
-      --slate:       #1A1F2E;
-      --muted:       #5C6480;
-      --white:       #FFFFFF;
-      --off-white:   #F7F8FC;
-      --border:      #D8DEF0;
-      --gold-accent: #C8A04A;
-    }
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-    html { scroll-behavior: smooth; }
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-    body {
-      font-family: 'Inter', sans-serif;
-      color: var(--slate);
-      background: var(--white);
-      overflow-x: hidden;
-    }
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 5vw;
-      height: 72px;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+  <!-- Tailwind custom theme (must remain inline before style.css) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'lk-deep':   '#1C3A8A',
+            'lk-mid':    '#3D67D6',
+            'lk-light':  '#7BA3F5',
+            'lk-pale':   '#EEF3FF',
+            'lk-gold':   '#C8A04A',
+            'lk-gold-lt':'#ddbf80',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+          },
+        }
+      }
     }
-    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .nav-logo img { height: 40px; width: auto; }
-    .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--slate); line-height: 1.2; }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a {
-      text-decoration: none; font-size: 0.875rem; font-weight: 500;
-      color: var(--muted); letter-spacing: 0.02em; transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--blue-mid); }
-    .nav-cta {
-      background: var(--blue-mid); color: var(--white);
-      border: none; padding: 10px 24px; border-radius: 6px;
-      font-size: 0.875rem; font-weight: 600; cursor: pointer;
-      text-decoration: none; transition: background 0.2s;
-    }
-    .nav-cta:hover { background: var(--blue-deep); }
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
-    .hamburger span { display: block; width: 24px; height: 2px; background: var(--slate); }
+  </script>
 
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: grid; grid-template-columns: 1fr 1fr; align-items: center;
-      padding: 100px 5vw 60px;
-      gap: 60px;
-      background: linear-gradient(135deg, var(--white) 55%, var(--blue-pale) 100%);
-      position: relative; overflow: hidden;
-    }
-    .hero::after {
-      content: '';
-      position: absolute; right: -80px; bottom: -80px;
-      width: 420px; height: 420px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(61,103,214,0.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--blue-mid);
-      border-left: 3px solid var(--gold-accent);
-      padding-left: 10px; margin-bottom: 20px;
-    }
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
-      font-weight: 900; line-height: 1.1; color: var(--slate);
-      margin-bottom: 24px;
-    }
-    .hero-title em { font-style: normal; color: var(--blue-mid); }
-    .hero-desc {
-      font-size: 1.05rem; line-height: 1.75; color: var(--muted);
-      max-width: 480px; margin-bottom: 36px;
-    }
-    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-    .btn-primary {
-      background: var(--blue-mid); color: var(--white);
-      padding: 14px 32px; border-radius: 6px; font-weight: 600;
-      text-decoration: none; font-size: 0.95rem; transition: all 0.2s;
-    }
-    .btn-primary:hover { background: var(--blue-deep); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(61,103,214,0.3); }
-    .btn-outline {
-      background: transparent; color: var(--blue-mid);
-      border: 2px solid var(--blue-mid);
-      padding: 14px 32px; border-radius: 6px; font-weight: 600;
-      text-decoration: none; font-size: 0.95rem; transition: all 0.2s;
-    }
-    .btn-outline:hover { background: var(--blue-pale); }
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
 
-    /* Hero visual – stacked boxes */
-    .hero-visual {
-      display: flex; align-items: center; justify-content: center;
-      position: relative;
-    }
-    .hero-badge-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-      width: 100%; max-width: 420px;
-    }
-    .hero-badge {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 12px; padding: 28px 24px;
-      box-shadow: 0 4px 24px rgba(28,58,138,0.07);
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .hero-badge:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(28,58,138,0.13); }
-    .hero-badge.wide { grid-column: span 2; }
-    .badge-icon { font-size: 2.2rem; margin-bottom: 10px; }
-    .badge-label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 4px; }
-    .badge-title { font-size: 1.05rem; font-weight: 700; color: var(--slate); }
-
-    /* ── TRUST BAR ── */
-    .trust-bar {
-      background: var(--slate); color: var(--white);
-      padding: 22px 5vw;
-      display: flex; align-items: center; gap: 40px; flex-wrap: wrap;
-      justify-content: center;
-    }
-    .trust-item { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; font-weight: 500; opacity: 0.88; }
-    .trust-icon { font-size: 1.1rem; }
-    .trust-divider { width: 1px; height: 24px; background: rgba(255,255,255,0.2); }
-
-    /* ── SECTION SHARED ── */
-    section { padding: 90px 5vw; }
-    .section-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 12px; border-left: 3px solid var(--gold-accent); padding-left: 10px; }
-    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3vw, 2.8rem); font-weight: 900; color: var(--slate); margin-bottom: 16px; line-height: 1.2; }
-    .section-sub { font-size: 1rem; color: var(--muted); line-height: 1.7; max-width: 560px; }
-
-    /* ── SERVICES ── */
-    #services { background: var(--off-white); }
-    .services-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 24px; margin-top: 52px;
-    }
-    .service-card {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 14px; padding: 36px 30px;
-      transition: all 0.25s;
-      position: relative; overflow: hidden;
-    }
-    .service-card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0;
-      height: 3px; background: var(--blue-mid);
-      transform: scaleX(0); transform-origin: left;
-      transition: transform 0.3s;
-    }
-    .service-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(28,58,138,0.1); }
-    .service-card:hover::before { transform: scaleX(1); }
-    .service-icon { font-size: 2.8rem; margin-bottom: 20px; }
-    .service-name { font-size: 1.3rem; font-weight: 700; color: var(--slate); margin-bottom: 12px; }
-    .service-desc { font-size: 0.92rem; color: var(--muted); line-height: 1.7; }
-    .service-items { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .service-tag {
-      font-size: 0.75rem; font-weight: 500; padding: 4px 12px;
-      background: var(--blue-pale); color: var(--blue-mid);
-      border-radius: 20px;
-    }
-
-    /* ── ABOUT ── */
-    #about { background: var(--white); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; margin-top: 48px; }
-    .about-stat-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .stat-card {
-      background: var(--blue-pale); border-radius: 12px; padding: 28px 24px;
-    }
-    .stat-number { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; color: var(--blue-mid); }
-    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
-    .about-text p { font-size: 1rem; color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
-    .values-list { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
-    .values-list li { display: flex; align-items: center; gap: 12px; font-size: 0.95rem; color: var(--slate); font-weight: 500; }
-    .values-list li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-accent); flex-shrink: 0; }
-
-    /* ── CONTACT ── */
-    #contact { background: var(--blue-deep); color: var(--white); }
-    #contact .section-eyebrow { color: var(--blue-light); }
-    #contact .section-title { color: var(--white); }
-    #contact .section-sub { color: rgba(255,255,255,0.65); max-width: 100%; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 52px; }
-    .contact-info { display: flex; flex-direction: column; gap: 28px; }
-    .contact-item { display: flex; align-items: flex-start; gap: 16px; }
-    .contact-icon-box {
-      width: 48px; height: 48px; border-radius: 10px;
-      background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center;
-      font-size: 1.3rem; flex-shrink: 0;
-    }
-    .contact-item-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-light); margin-bottom: 4px; }
-    .contact-item-value { font-size: 1rem; font-weight: 500; color: var(--white); line-height: 1.5; }
-
-    /* Contact Form */
-    .contact-form { display: flex; flex-direction: column; gap: 16px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    .form-group label { font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.7); letter-spacing: 0.05em; }
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 8px; padding: 12px 16px;
-      color: var(--white); font-size: 0.95rem; font-family: 'Inter', sans-serif;
-      transition: border-color 0.2s;
-      outline: none;
-    }
-    .form-group input::placeholder,
-    .form-group textarea::placeholder { color: rgba(255,255,255,0.35); }
-    .form-group input:focus,
-    .form-group textarea:focus,
-    .form-group select:focus { border-color: var(--blue-light); }
-    .form-group textarea { resize: vertical; min-height: 110px; }
-    .form-group select option { background: var(--blue-deep); }
-    .btn-submit {
-      background: var(--gold-accent); color: var(--slate);
-      padding: 14px 32px; border-radius: 8px;
-      font-weight: 700; font-size: 0.95rem; border: none;
-      cursor: pointer; transition: all 0.2s; align-self: flex-start;
-    }
-    .btn-submit:hover { background: #d9b05a; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(200,160,74,0.35); }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--slate); color: rgba(255,255,255,0.55);
-      padding: 32px 5vw;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 16px;
-    }
-    .footer-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .footer-logo img { height: 32px; filter: brightness(0) invert(1); }
-    .footer-logo-text { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: rgba(255,255,255,0.8); }
-    footer p { font-size: 0.82rem; }
-    .footer-links { display: flex; gap: 20px; }
-    .footer-links a { font-size: 0.82rem; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--white); }
-
-    /* ── SCROLL REVEAL ── */
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    /* ── MOBILE ── */
-    @media (max-width: 860px) {
-      .nav-links, .nav-cta { display: none; }
-      .hamburger { display: flex; }
-      .hero { grid-template-columns: 1fr; padding-top: 100px; text-align: center; }
-      .hero-desc { margin: 0 auto 32px; }
-      .hero-actions { justify-content: center; }
-      .hero-visual { display: none; }
-      .services-grid { grid-template-columns: 1fr; }
-      .about-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .trust-bar { gap: 16px; }
-      .trust-divider { display: none; }
-      footer { flex-direction: column; text-align: center; }
-    }
-  </style>
+  <!-- EmailJS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo">
-    <img src="logo.png" alt="Lakshmi Enterprises logo"/>
-    <span class="nav-logo-text">Lakshmi<br>Enterprises</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="#contact" class="nav-cta">Get in Touch</a>
-  <button class="hamburger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+<!-- ==================== NOTIFICATION TOAST ==================== -->
+<div id="notify" class="notify"></div>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar" class="w-full py-3">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <img src="logo.png" alt="Lakshmi Enterprises" class="logo-img"/>
+        <div class="leading-none">
+          <div class="text-white font-bold text-lg leading-tight tracking-tight">
+            Lakshmi <span style="color:#C8A04A;">Enterprises</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#home"     class="nav-link">Home</a>
+        <a href="#services"  class="nav-link">Services</a>
+        <a href="#about"    class="nav-link">About Us</a>
+        <a href="#contact"  class="nav-link">Contact Us</a>
+      </div>
+
+      <!-- CTA Button + Mobile Hamburger -->
+      <div class="flex items-center gap-3">
+        <a href="#contact"
+           class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm text-white transition-all"
+           style="background:#C8A04A;"
+           onmouseover="this.style.background='#a9853a'"
+           onmouseout="this.style.background='#C8A04A'">
+          <i class="fa-solid fa-phone-volume text-xs"></i> Contact Us
+        </a>
+        <button id="menuBtn" class="md:hidden text-white p-2 rounded-lg" onclick="toggleMenu()">
+          <i class="fa-solid fa-bars text-xl" id="menuIcon"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobileMenu">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
+      <a href="#home"    onclick="toggleMenu()" class="nav-link py-3 block border-b border-white/10">Home</a>
+      <a href="#services" onclick="toggleMenu()" class="nav-link py-3 block border-b border-white/10">Services</a>
+      <a href="#about"   onclick="toggleMenu()" class="nav-link py-3 block border-b border-white/10">About Us</a>
+      <a href="#contact" onclick="toggleMenu()" class="nav-link py-3 block">Contact Us</a>
+      <a href="#contact" onclick="toggleMenu()"
+         class="mt-3 inline-flex justify-center items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm text-white"
+         style="background:#C8A04A;">
+        <i class="fa-solid fa-phone-volume text-xs"></i> Contact Us
+      </a>
+    </div>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-content">
-    <span class="hero-eyebrow">Trusted Importer · Sri Lanka</span>
-    <h1 class="hero-title">Your Gateway to <em>Quality</em> Imports</h1>
-    <p class="hero-desc">
-      Lakshmi Enterprises brings world-class electronics, vehicles, and automotive parts directly to your doorstep — with quality you can trust and service that sets us apart.
-    </p>
-    <div class="hero-actions">
-      <a href="#services" class="btn-primary">Explore Our Products</a>
-      <a href="#contact" class="btn-outline">Contact Us</a>
+<!-- ==================== HERO SECTION ==================== -->
+<section id="home" class="relative">
+  <div id="hero" class="flex items-center justify-center px-4">
+
+    <!-- Decorative ambient circles -->
+    <div class="absolute top-24 right-16 w-64 h-64 rounded-full opacity-10"
+         style="background:radial-gradient(circle, #C8A04A, transparent)"></div>
+    <div class="absolute bottom-24 left-8 w-48 h-48 rounded-full opacity-8"
+         style="background:radial-gradient(circle, #3D67D6, transparent)"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10 pt-28 pb-40">
+
+      <!-- Badge -->
+      <div class="hero-badge reveal">
+        <span class="hero-badge-dot"></span>
+        Sri Lanka's Trusted Import Partner
+      </div>
+
+      <!-- Headline -->
+      <h1 class="text-white font-extrabold leading-tight mb-6 reveal"
+          style="font-size: clamp(2.2rem, 5vw, 3.8rem); text-shadow: 0 2px 20px rgba(0,0,0,0.3);">
+        Electronics, Vehicles &amp; Parts<br/>
+        <span style="color:#C8A04A;">Delivered with Trust</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-white/85 font-light leading-relaxed mb-10 max-w-2xl mx-auto reveal"
+         style="font-size: clamp(1rem, 2vw, 1.2rem);">
+        Quality-checked imports sourced from trusted global suppliers,<br class="hidden sm:block"/>
+        delivered to businesses and individuals across Sri Lanka.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
+        <a href="#about"
+           class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-base text-white transition-all"
+           style="background:rgba(255,255,255,0.18); border:2px solid rgba(255,255,255,0.4); backdrop-filter:blur(8px);"
+           onmouseover="this.style.background='rgba(255,255,255,0.28)'"
+           onmouseout="this.style.background='rgba(255,255,255,0.18)'">
+          <i class="fa-solid fa-circle-info"></i> Learn More
+        </a>
+        <a href="#contact"
+           class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-base transition-all"
+           style="background:#C8A04A; color:#fff;"
+           onmouseover="this.style.background='#a9853a'"
+           onmouseout="this.style.background='#C8A04A'">
+          <i class="fa-solid fa-envelope"></i> Get In Touch
+        </a>
+      </div>
+
+      <!-- Stats Strip -->
+      <div class="mt-16 grid grid-cols-3 gap-4 max-w-lg mx-auto reveal">
+        <div class="text-center">
+          <div class="text-3xl font-extrabold" style="color:#C8A04A;">3+</div>
+          <div class="text-white/70 text-xs mt-1 font-medium">Business Verticals</div>
+        </div>
+        <div class="text-center border-x border-white/20">
+          <div class="text-3xl font-extrabold" style="color:#C8A04A;">100%</div>
+          <div class="text-white/70 text-xs mt-1 font-medium">Quality Checked</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-extrabold" style="color:#C8A04A;">LK</div>
+          <div class="text-white/70 text-xs mt-1 font-medium">Sri Lanka Based</div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="hero-visual">
-    <div class="hero-badge-grid">
-      <div class="hero-badge">
-        <div class="badge-icon">📱</div>
-        <div class="badge-label">Category</div>
-        <div class="badge-title">Electronics</div>
+
+  <!-- Wave divider -->
+  <div class="relative" style="margin-top:-2px;">
+    <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+      <path d="M0,64 C240,96 480,32 720,64 C960,96 1200,32 1440,64 L1440,90 L0,90 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ==================== SERVICES ==================== -->
+<section id="services" class="py-20 bg-white brand-bg-pattern">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-14 reveal">
+      <span class="section-eyebrow">What We Offer</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-2" style="color:#1C3A8A;">Our Core Business</h2>
+      <p class="text-gray-500 mt-4 max-w-xl mx-auto text-base">
+        We specialize in three key areas of international trade, bringing the best products to Sri Lanka at competitive prices.
+      </p>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="feature-card p-8 reveal" style="transition-delay:0.1s;">
+        <div class="feature-icon"><span style="font-size:1.8rem;">📱</span></div>
+        <h3 class="text-xl font-bold mb-3" style="color:#1C3A8A;">Electronic Items</h3>
+        <p class="text-gray-500 leading-relaxed text-sm mb-4">We import a wide range of consumer and commercial electronics, sourced from top global manufacturers to ensure reliability and performance.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium" style="background:#EEF3FF; color:#3D67D6;">Smartphones</span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium" style="background:#EEF3FF; color:#3D67D6;">Laptops &amp; PCs</span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium" style="background:#EEF3FF; color:#3D67D6;">TVs &amp; Displays</span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium" style="background:#EEF3FF; color:#3D67D6;">Home Appliances</span>
+        </div>
       </div>
-      <div class="hero-badge">
-        <div class="badge-icon">🚗</div>
-        <div class="badge-label">Category</div>
-        <div class="badge-title">Vehicles</div>
+      <div class="feature-card p-8 reveal" style="transition-delay:0.2s;">
+        <div class="feature-icon"><span style="font-size:1.8rem;">🚗</span></div>
+        <h3 class="text-xl font-bold mb-3" style="color:#1C3A8A;">Vehicles</h3>
+        <p class="text-gray-500 leading-relaxed text-sm mb-4">From passenger cars to commercial vehicles, we bring well-maintained, quality-inspected imports that match your needs and budget.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium" style="background:#EEF3FF; color:#3D67D6;">Passenger Cars</span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium" style="background:#EEF3FF; color:#3D67D6;">SUVs &amp; Vans</span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium" style="background:#EEF3FF; color:#3D67D6;">Motorcycles</span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium" style="background:#EEF3FF; color:#3D67D6;">Electric Vehicles</span>
+        </div>
       </div>
-      <div class="hero-badge wide">
-        <div class="badge-icon">⚙️</div>
-        <div class="badge-label">Category</div>
-        <div class="badge-title">Vehicle Parts & Accessories</div>
+      <div class="feature-card p-8 reveal" style="transition-delay:0.3s;">
+        <div class="feature-icon"><span style="font-size:1.8rem;">⚙️</span></div>
+        <h3 class="text-xl font-bold mb-3" style="color:#1C3A8A;">Vehicle Parts</h3>
+        <p class="text-gray-500 leading-relaxed text-sm mb-4">Keep your vehicle running at peak performance with our range of genuine and high-quality aftermarket spare parts and accessories.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium" style="background:#EEF3FF; color:#3D67D6;">Engine Parts</span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium" style="background:#EEF3FF; color:#3D67D6;">Brakes &amp; Suspension</span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium" style="background:#EEF3FF; color:#3D67D6;">Electrical Parts</span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium" style="background:#EEF3FF; color:#3D67D6;">Tyres &amp; Wheels</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TRUST BAR -->
-<div class="trust-bar">
-  <div class="trust-item"><span class="trust-icon">✅</span> Quality Guaranteed</div>
-  <div class="trust-divider"></div>
-  <div class="trust-item"><span class="trust-icon">🌍</span> International Imports</div>
-  <div class="trust-divider"></div>
-  <div class="trust-item"><span class="trust-icon">🚚</span> Reliable Delivery</div>
-  <div class="trust-divider"></div>
-  <div class="trust-item"><span class="trust-icon">🤝</span> Trusted by Businesses</div>
-  <div class="trust-divider"></div>
-  <div class="trust-item"><span class="trust-icon">📞</span> Expert Support</div>
-</div>
+<!-- ==================== ABOUT US ==================== -->
+<section id="about" class="py-20" style="background:#F7F8FC;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-<!-- SERVICES -->
-<section id="services">
-  <div class="section-eyebrow">What We Offer</div>
-  <h2 class="section-title">Our Core Business</h2>
-  <p class="section-sub">We specialize in three key areas of international trade, bringing the best products to Sri Lanka at competitive prices.</p>
-  <div class="services-grid">
-    <div class="service-card reveal">
-      <div class="service-icon">📱</div>
-      <div class="service-name">Electronic Items</div>
-      <div class="service-desc">We import a wide range of consumer and commercial electronics, sourced from top global manufacturers to ensure reliability and performance.</div>
-      <div class="service-items">
-        <span class="service-tag">Smartphones</span>
-        <span class="service-tag">Laptops & PCs</span>
-        <span class="service-tag">TVs & Displays</span>
-        <span class="service-tag">Home Appliances</span>
-        <span class="service-tag">Audio Equipment</span>
-        <span class="service-tag">Accessories</span>
+    <div class="text-center mb-14 reveal">
+      <span class="section-eyebrow">Who We Are</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-2" style="color:#1C3A8A;">Built on Trust &amp; Quality</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-14 items-center mb-16">
+
+      <!-- Text Content -->
+      <div class="reveal-left">
+        <p class="text-gray-600 leading-relaxed text-lg mb-6">
+          <strong style="color:#1C3A8A;">Lakshmi Enterprises</strong> is a Sri Lanka-based import company dedicated to providing high-quality electronics, vehicles, and vehicle parts.
+        </p>
+        <p class="text-gray-500 leading-relaxed mb-8">
+          Based in Ganemulla, we serve customers across the island with a commitment to value, reliability, and exceptional service. Our team works closely with international suppliers to bring you products that meet the highest standards — whether you're a business owner looking for bulk electronics or an individual seeking a quality vehicle at the right price.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium"
+                style="background:#EEF3FF; color:#1C3A8A;">
+            <i class="fa-solid fa-certificate"></i> Genuine &amp; Quality-Certified
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium"
+                style="background:#fdf6e8; color:#9a7020;">
+            <i class="fa-solid fa-coins"></i> Transparent Pricing
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium"
+                style="background:#EEF3FF; color:#1C3A8A;">
+            <i class="fa-solid fa-headset"></i> After-Sale Support
+          </span>
+        </div>
+      </div>
+
+      <!-- Image Collage -->
+      <div class="reveal-right grid grid-cols-2 gap-4">
+        <div class="rounded-2xl overflow-hidden h-48 shadow-lg" style="background:linear-gradient(135deg,#1C3A8A,#3D67D6);">
+          <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&q=80"
+               alt="Electronics imports"
+               class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-500" loading="lazy"/>
+        </div>
+        <div class="rounded-2xl overflow-hidden h-48 shadow-lg mt-8" style="background:linear-gradient(135deg,#C8A04A,#ddbf80);">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80"
+               alt="Vehicle imports"
+               class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-500" loading="lazy"/>
+        </div>
+        <div class="rounded-2xl overflow-hidden h-48 shadow-lg" style="background:linear-gradient(135deg,#3D67D6,#7BA3F5);">
+          <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?w=400&q=80"
+               alt="Quality checked products"
+               class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-500" loading="lazy"/>
+        </div>
+        <div class="rounded-2xl overflow-hidden h-48 shadow-lg mt-8" style="background:linear-gradient(135deg,#1C3A8A,#3D67D6);">
+          <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=400&q=80"
+               alt="Vehicle parts and accessories"
+               class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-500" loading="lazy"/>
+        </div>
       </div>
     </div>
-    <div class="service-card reveal">
-      <div class="service-icon">🚗</div>
-      <div class="service-name">Vehicles</div>
-      <div class="service-desc">From passenger cars to commercial vehicles, we bring well-maintained, quality-inspected imports that match your needs and budget.</div>
-      <div class="service-items">
-        <span class="service-tag">Passenger Cars</span>
-        <span class="service-tag">SUVs & Vans</span>
-        <span class="service-tag">Motorcycles</span>
-        <span class="service-tag">Commercial Vehicles</span>
-        <span class="service-tag">Electric Vehicles</span>
+
+    <!-- Feature Cards -->
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="feature-card p-8 reveal" style="transition-delay:0.1s;">
+        <div class="feature-icon"><span style="font-size:1.8rem;">🌍</span></div>
+        <h3 class="text-xl font-bold mb-3" style="color:#1C3A8A;">International Sourcing</h3>
+        <p class="text-gray-500 leading-relaxed text-sm">We work closely with trusted international suppliers to bring genuine, top-tier products directly to Sri Lanka.</p>
       </div>
-    </div>
-    <div class="service-card reveal">
-      <div class="service-icon">⚙️</div>
-      <div class="service-name">Vehicle Parts</div>
-      <div class="service-desc">Keep your vehicle running at peak performance with our range of genuine and high-quality aftermarket spare parts and accessories.</div>
-      <div class="service-items">
-        <span class="service-tag">Engine Parts</span>
-        <span class="service-tag">Body Parts</span>
-        <span class="service-tag">Brakes & Suspension</span>
-        <span class="service-tag">Electrical Parts</span>
-        <span class="service-tag">Tyres & Wheels</span>
-        <span class="service-tag">Accessories</span>
+      <div class="feature-card p-8 reveal" style="transition-delay:0.2s;">
+        <div class="feature-icon"><span style="font-size:1.8rem;">✅</span></div>
+        <h3 class="text-xl font-bold mb-3" style="color:#1C3A8A;">Quality Checked</h3>
+        <p class="text-gray-500 leading-relaxed text-sm">Every product we import goes through careful inspection to ensure it meets our standards before it reaches you.</p>
+      </div>
+      <div class="feature-card p-8 reveal" style="transition-delay:0.3s;">
+        <div class="feature-icon"><span style="font-size:1.8rem;">🤝</span></div>
+        <h3 class="text-xl font-bold mb-3" style="color:#1C3A8A;">Experienced Team</h3>
+        <p class="text-gray-500 leading-relaxed text-sm">Our team brings deep industry knowledge across electronics, vehicles, and parts to guide every purchase decision.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-eyebrow">Who We Are</div>
-  <h2 class="section-title">Built on Trust & Quality</h2>
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <p>Lakshmi Enterprises is a Sri Lanka-based import company dedicated to providing high-quality electronics, vehicles, and vehicle parts. Based in Ganemulla, we serve customers across the island with a commitment to value, reliability, and exceptional service.</p>
-      <p>Our team works closely with international suppliers to bring you products that meet the highest standards — whether you're a business owner looking for bulk electronics or an individual seeking a quality vehicle at the right price.</p>
-      <ul class="values-list">
-        <li>Genuine & quality-certified products</li>
-        <li>Transparent pricing with no hidden fees</li>
-        <li>Experienced team with deep industry knowledge</li>
-        <li>After-sale support and guidance</li>
-      </ul>
+<!-- ==================== MISSION & VISION ==================== -->
+<section id="mission" class="py-20"
+         style="background:linear-gradient(160deg,#1C3A8A 0%,#3D67D6 50%,#1C3A8A 100%);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-14 reveal">
+      <span class="section-eyebrow">Our Purpose</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 text-white">Mission &amp; Vision</h2>
+      <div class="section-line"></div>
     </div>
-    <div class="about-stat-block reveal">
-      <div class="stat-card">
-        <div class="stat-number">3+</div>
-        <div class="stat-label">Business Verticals</div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- Mission Card -->
+      <div class="mv-card reveal-left"
+           style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); backdrop-filter:blur(12px);">
+        <div class="p-8 sm:p-10">
+          <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 text-2xl"
+               style="background:rgba(200,160,74,0.2); border:1.5px solid rgba(200,160,74,0.4);">🎯</div>
+          <h3 class="text-2xl font-bold text-white mb-2">Our Mission</h3>
+          <div class="w-10 h-1 rounded-full mb-5" style="background:#C8A04A;"></div>
+          <p class="text-white/80 leading-relaxed text-base">
+            To provide Sri Lankan businesses and individuals with reliable access to high-quality imported electronics, vehicles, and vehicle parts — at fair, transparent prices and with genuine after-sale support.
+          </p>
+          <div class="mt-6 flex flex-col gap-3">
+            <div class="flex items-center gap-3 text-white/70 text-sm">
+              <i class="fa-solid fa-check-circle" style="color:#C8A04A;"></i> Genuine, quality-certified products
+            </div>
+            <div class="flex items-center gap-3 text-white/70 text-sm">
+              <i class="fa-solid fa-check-circle" style="color:#C8A04A;"></i> Transparent pricing, no hidden fees
+            </div>
+            <div class="flex items-center gap-3 text-white/70 text-sm">
+              <i class="fa-solid fa-check-circle" style="color:#C8A04A;"></i> Reliable after-sale support
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="stat-card">
-        <div class="stat-number">100%</div>
-        <div class="stat-label">Quality Checked</div>
+
+      <!-- Vision Card -->
+      <div class="mv-card reveal-right"
+           style="background:rgba(200,160,74,0.12); border:1px solid rgba(200,160,74,0.3); backdrop-filter:blur(12px);">
+        <div class="p-8 sm:p-10">
+          <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 text-2xl"
+               style="background:rgba(255,255,255,0.12); border:1.5px solid rgba(255,255,255,0.2);">🌟</div>
+          <h3 class="text-2xl font-bold text-white mb-2">Our Vision</h3>
+          <div class="w-10 h-1 rounded-full mb-5" style="background:#C8A04A;"></div>
+          <p class="text-white/80 leading-relaxed text-base">
+            To become Sri Lanka's most trusted name in import trade, known for quality, integrity, and a customer-first approach across electronics, vehicles, and parts.
+          </p>
+          <div class="mt-6 flex flex-col gap-3">
+            <div class="flex items-center gap-3 text-white/70 text-sm">
+              <i class="fa-solid fa-check-circle" style="color:#C8A04A;"></i> Trusted industry leadership
+            </div>
+            <div class="flex items-center gap-3 text-white/70 text-sm">
+              <i class="fa-solid fa-check-circle" style="color:#C8A04A;"></i> Island-wide customer reach
+            </div>
+            <div class="flex items-center gap-3 text-white/70 text-sm">
+              <i class="fa-solid fa-check-circle" style="color:#C8A04A;"></i> Long-term customer relationships
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="stat-card">
-        <div class="stat-number">🌍</div>
-        <div class="stat-label">International Sourcing</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">LK</div>
-        <div class="stat-label">Sri Lanka Based</div>
+    </div>
+
+    <!-- Motto Banner -->
+    <div class="mt-12 text-center reveal">
+      <div class="inline-block px-8 py-4 rounded-2xl"
+           style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); backdrop-filter:blur(8px);">
+        <p class="text-lg font-semibold tracking-wider" style="color:#C8A04A;">
+          <i class="fa-solid fa-quote-left text-sm mr-2 opacity-60"></i>
+          Your Gateway to Quality Imports
+          <i class="fa-solid fa-quote-right text-sm ml-2 opacity-60"></i>
+        </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-eyebrow">Reach Out</div>
-  <h2 class="section-title">Let's Talk Business</h2>
-  <p class="section-sub">Have a product inquiry or want to place an order? We're here to help. Reach out through any channel that works best for you.</p>
-  <div class="contact-grid">
-    <div class="contact-info reveal">
-      <div class="contact-item">
-        <div class="contact-icon-box">📍</div>
-        <div>
-          <div class="contact-item-label">Address</div>
-          <div class="contact-item-value">292/1, Jayakodi Watta,<br>Ganemulla, Sri Lanka</div>
-        </div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-icon-box">📞</div>
-        <div>
-          <div class="contact-item-label">Phone</div>
-          <div class="contact-item-value"><a href="tel:+94719211528" style="color:inherit;text-decoration:none;">+94 71 921 1528</a></div>
-        </div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-icon-box">🕐</div>
-        <div>
-          <div class="contact-item-label">Business Hours</div>
-          <div class="contact-item-value">Monday – Saturday<br>8:00 AM – 6:00 PM</div>
-        </div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-icon-box">📦</div>
-        <div>
-          <div class="contact-item-label">Services Available</div>
-          <div class="contact-item-value">Electronics · Vehicles · Vehicle Parts</div>
-        </div>
-      </div>
+<!-- ==================== WHY CHOOSE US ==================== -->
+<section class="py-20 bg-white brand-bg-pattern">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-14 reveal">
+      <span class="section-eyebrow">Our Strengths</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-2" style="color:#1C3A8A;">Why Choose Us</h2>
+      <p class="text-gray-500 mt-4 max-w-xl mx-auto text-base">
+        We combine industry knowledge with reliable sourcing to deliver products that genuinely make a difference for our customers.
+      </p>
+      <div class="section-line"></div>
     </div>
 
-    <form class="contact-form reveal" onsubmit="handleSubmit(event)">
-      <div class="form-row">
-        <div class="form-group">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" placeholder="Nuwan Perera" required />
-        </div>
-        <div class="form-group">
-          <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" placeholder="07X XXX XXXX" />
-        </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
+      <div class="why-card reveal" style="transition-delay:0.05s;">
+        <div class="why-icon"><i class="fa-solid fa-users"></i></div>
+        <h4 class="font-bold text-base mb-2" style="color:#1C3A8A;">Experienced Team</h4>
+        <p class="text-sm text-gray-500">Our team brings deep knowledge of electronics, vehicles, and parts sourcing across global markets.</p>
       </div>
-      <div class="form-group">
-        <label for="interest">I'm Interested In</label>
-        <select id="interest">
-          <option value="">Select a category</option>
-          <option>Electronic Items</option>
-          <option>Vehicles</option>
-          <option>Vehicle Parts & Accessories</option>
-          <option>General Inquiry</option>
-        </select>
+      <div class="why-card reveal" style="transition-delay:0.1s;">
+        <div class="why-icon"><i class="fa-solid fa-globe"></i></div>
+        <h4 class="font-bold text-base mb-2" style="color:#1C3A8A;">Global Sourcing Network</h4>
+        <p class="text-sm text-gray-500">We work directly with international suppliers to bring competitively priced, genuine products to Sri Lanka.</p>
       </div>
-      <div class="form-group">
-        <label for="message">Message</label>
-        <textarea id="message" placeholder="Tell us what you're looking for…"></textarea>
+      <div class="why-card reveal" style="transition-delay:0.15s;">
+        <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h4 class="font-bold text-base mb-2" style="color:#1C3A8A;">Quality Assurance</h4>
+        <p class="text-sm text-gray-500">Every import is inspected to ensure it meets our quality standards before it reaches you.</p>
       </div>
-      <button type="submit" class="btn-submit">Send Inquiry →</button>
-      <div id="form-success" style="display:none; color:#7BA3F5; font-size:0.9rem; margin-top:8px;">
-        ✅ Thank you! We'll be in touch soon.
+      <div class="why-card reveal" style="transition-delay:0.2s;">
+        <div class="why-icon"><i class="fa-solid fa-handshake"></i></div>
+        <h4 class="font-bold text-base mb-2" style="color:#1C3A8A;">Customer-Centered Approach</h4>
+        <p class="text-sm text-gray-500">We listen, understand, and build solutions around the real needs of every customer, big or small.</p>
       </div>
-    </form>
+      <div class="why-card reveal" style="transition-delay:0.25s;">
+        <div class="why-icon"><i class="fa-solid fa-tags"></i></div>
+        <h4 class="font-bold text-base mb-2" style="color:#1C3A8A;">Transparent Pricing</h4>
+        <p class="text-sm text-gray-500">No hidden fees, no surprises — just clear, competitive pricing on everything we offer.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:0.3s;">
+        <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+        <h4 class="font-bold text-base mb-2" style="color:#1C3A8A;">After-Sale Support</h4>
+        <p class="text-sm text-gray-500">Our relationship doesn't end at the sale — we provide guidance and support whenever you need it.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <a href="#" class="footer-logo">
-    <img src="logo.png" alt="Lakshmi Enterprises"/>
-    <span class="footer-logo-text">Lakshmi Enterprises</span>
-  </a>
-  <p>© 2025 Lakshmi Enterprises. All rights reserved.</p>
-  <nav class="footer-links">
-    <a href="#services">Services</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<!-- ==================== SHOWCASE / GALLERY ==================== -->
+<section class="py-20" style="background:#F7F8FC;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-14 reveal">
+      <span class="section-eyebrow">Our Portfolio</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-2" style="color:#1C3A8A;">Our Showcase</h2>
+      <p class="text-gray-500 mt-4 max-w-xl mx-auto text-base">
+        From the latest electronics to quality vehicles and parts — explore the breadth of what we bring to Sri Lanka.
+      </p>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
+
+      <div class="gallery-card reveal" style="transition-delay:0.05s;">
+        <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600&q=80"
+             alt="Smartphones and devices" class="w-full h-56 object-cover" loading="lazy"/>
+        <div class="gallery-overlay">
+          <div>
+            <span class="text-white font-bold text-sm">📱 Smartphones &amp; Devices</span>
+            <p class="text-white/70 text-xs mt-0.5">Genuine, quality-checked smartphones and accessories</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card reveal" style="transition-delay:0.1s;">
+        <img src="https://images.unsplash.com/photo-1593344484962-796055d4a3a4?w=600&q=80"
+             alt="Laptops and computers" class="w-full h-56 object-cover" loading="lazy"/>
+        <div class="gallery-overlay">
+          <div>
+            <span class="text-white font-bold text-sm">💻 Laptops &amp; Computers</span>
+            <p class="text-white/70 text-xs mt-0.5">Reliable computing equipment for home and business</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card reveal" style="transition-delay:0.15s;">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80"
+             alt="Passenger vehicles" class="w-full h-56 object-cover" loading="lazy"/>
+        <div class="gallery-overlay">
+          <div>
+            <span class="text-white font-bold text-sm">🚗 Passenger Vehicles</span>
+            <p class="text-white/70 text-xs mt-0.5">Well-maintained, quality-inspected vehicle imports</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card reveal" style="transition-delay:0.2s;">
+        <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?w=600&q=80"
+             alt="SUVs and commercial vehicles" class="w-full h-56 object-cover" loading="lazy"/>
+        <div class="gallery-overlay">
+          <div>
+            <span class="text-white font-bold text-sm">🚙 SUVs &amp; Commercial Vehicles</span>
+            <p class="text-white/70 text-xs mt-0.5">A range of vehicles matched to your needs and budget</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card reveal" style="transition-delay:0.25s;">
+        <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=600&q=80"
+             alt="Engine and vehicle parts" class="w-full h-56 object-cover" loading="lazy"/>
+        <div class="gallery-overlay">
+          <div>
+            <span class="text-white font-bold text-sm">⚙️ Engine &amp; Vehicle Parts</span>
+            <p class="text-white/70 text-xs mt-0.5">Genuine and high-quality aftermarket spare parts</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card reveal" style="transition-delay:0.3s;">
+        <img src="https://images.unsplash.com/photo-1620891549027-942fdc95d3f5?w=600&q=80"
+             alt="Tyres and wheels" class="w-full h-56 object-cover" loading="lazy"/>
+        <div class="gallery-overlay">
+          <div>
+            <span class="text-white font-bold text-sm">🛞 Tyres, Wheels &amp; Accessories</span>
+            <p class="text-white/70 text-xs mt-0.5">Keep your vehicle running at peak performance</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT US ==================== -->
+<section id="contact" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-14 reveal">
+      <span class="section-eyebrow">Reach Out</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-2" style="color:#1C3A8A;">Let's Talk Business</h2>
+      <p class="text-gray-500 mt-4 max-w-xl mx-auto">Have a product inquiry or want to place an order? We're here to help.</p>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-10 items-start">
+
+      <!-- Left: Company Info Panel -->
+      <div class="lg:col-span-2 reveal-left">
+        <div class="rounded-2xl p-8 h-full"
+             style="background:linear-gradient(160deg,#1C3A8A 0%,#3D67D6 100%);">
+
+          <!-- Logo inside contact panel -->
+          <div class="flex items-center gap-3 mb-8">
+            <img src="logo.png" alt="Lakshmi Enterprises" style="height:40px; width:auto; filter:brightness(0) invert(1); opacity:0.9;"/>
+            <div>
+              <div class="font-bold text-white leading-tight">Lakshmi <span style="color:#C8A04A;">Enterprises</span></div>
+            </div>
+          </div>
+
+          <h3 class="text-white/50 text-xs font-semibold uppercase tracking-widest mb-6">Company Information</h3>
+
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <div class="text-white/50 text-xs uppercase tracking-wider mb-0.5">Address</div>
+              <div class="text-white font-semibold text-sm">292/1, Jayakodi Watta,<br/>Ganemulla, Sri Lanka</div>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="text-white/50 text-xs uppercase tracking-wider mb-0.5">Phone</div>
+              <a href="tel:+94719211528" class="text-white font-semibold text-sm" style="transition:color 0.2s;">+94 71 921 1528</a>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <div class="text-white/50 text-xs uppercase tracking-wider mb-0.5">Business Hours</div>
+              <div class="text-white font-semibold text-sm">Monday – Saturday<br/>8:00 AM – 6:00 PM</div>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fa-solid fa-box"></i></div>
+            <div>
+              <div class="text-white/50 text-xs uppercase tracking-wider mb-0.5">Services</div>
+              <div class="text-white font-semibold text-sm">Electronics · Vehicles · Vehicle Parts</div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-6 border-t border-white/15">
+            <p class="text-center italic text-white/60 text-sm">
+              "Your Gateway to Quality Imports"
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Contact Form -->
+      <div class="lg:col-span-3 reveal-right">
+        <div class="bg-white rounded-2xl p-8 shadow-xl" style="border:1px solid rgba(28,58,138,0.08);">
+          <h3 class="text-xl font-bold mb-1" style="color:#1C3A8A;">Send Us a Message</h3>
+          <p class="text-gray-400 text-sm mb-7">Fill out the form below and we'll get back to you shortly.</p>
+
+          <form id="contactForm" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-semibold mb-1.5 uppercase tracking-wider" style="color:#1C3A8A;">
+                  Full Name <span class="text-red-400">*</span>
+                </label>
+                <input type="text" id="name" name="name" placeholder="Nuwan Perera" required class="form-input"/>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1.5 uppercase tracking-wider" style="color:#1C3A8A;">
+                  Email Address <span class="text-red-400">*</span>
+                </label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required class="form-input"/>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-semibold mb-1.5 uppercase tracking-wider" style="color:#1C3A8A;">
+                  Phone Number
+                </label>
+                <input type="tel" id="phone" name="phone" placeholder="07X XXX XXXX" class="form-input"/>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1.5 uppercase tracking-wider" style="color:#1C3A8A;">
+                  I'm Interested In <span class="text-red-400">*</span>
+                </label>
+                <input type="text" id="subject" name="subject" placeholder="Electronics, Vehicles, or Parts" required class="form-input"/>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5 uppercase tracking-wider" style="color:#1C3A8A;">
+                Message <span class="text-red-400">*</span>
+              </label>
+              <textarea id="message" name="message" rows="5"
+                        placeholder="Tell us what you're looking for…"
+                        required class="form-input resize-none"></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn"
+                    class="w-full py-3.5 rounded-xl font-bold text-white text-base flex items-center justify-center gap-2 transition-all"
+                    style="background:linear-gradient(135deg,#1C3A8A,#3D67D6);"
+                    onmouseover="if(!this.disabled)this.style.opacity='0.92'"
+                    onmouseout="this.style.opacity='1'">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span id="btnText">Send Message</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer style="background:#1C3A8A;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+      <!-- Brand Column -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <img src="logo.png" alt="Lakshmi Enterprises" style="height:46px; width:auto; filter:brightness(0) invert(1); opacity:0.9;"/>
+          <div>
+            <div class="text-white font-bold text-xl">Lakshmi <span style="color:#C8A04A;">Enterprises</span></div>
+          </div>
+        </div>
+        <p class="text-white/60 text-sm leading-relaxed max-w-xs mb-5">
+          A Sri Lanka-based import company dedicated to providing high-quality electronics, vehicles, and vehicle parts
+          to customers across the island.
+        </p>
+        <p class="text-sm italic" style="color:#C8A04A;">"Your Gateway to Quality Imports"</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-widest mb-5">Quick Links</h4>
+        <ul class="space-y-3">
+          <li><a href="#home"     class="footer-link flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs" style="color:#C8A04A;"></i> Home</a></li>
+          <li><a href="#services" class="footer-link flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs" style="color:#C8A04A;"></i> Services</a></li>
+          <li><a href="#about"    class="footer-link flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs" style="color:#C8A04A;"></i> About Us</a></li>
+          <li><a href="#contact"  class="footer-link flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs" style="color:#C8A04A;"></i> Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Details -->
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-widest mb-5">Contact Details</h4>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-2 text-white/60 text-sm">
+            <i class="fa-solid fa-location-dot mt-0.5 flex-shrink-0" style="color:#C8A04A;"></i>
+            <span>292/1, Jayakodi Watta, Ganemulla, Sri Lanka</span>
+          </li>
+          <li class="flex items-center gap-2 text-white/60 text-sm">
+            <i class="fa-solid fa-phone flex-shrink-0" style="color:#C8A04A;"></i>
+            <a href="tel:+94719211528" class="footer-link">+94 71 921 1528</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Copyright Bar -->
+  <div style="background:rgba(0,0,0,0.2);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p class="text-white/50 text-xs">© 2026 Lakshmi Enterprises. All Rights Reserved.</p>
+      <p class="text-white/30 text-xs">Your Gateway to Quality Imports</p>
+    </div>
+  </div>
 </footer>
 
-<script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => observer.observe(el));
+<!-- ==================== SCROLL TO TOP ==================== -->
+<button id="scrollTop" onclick="scrollToTop()" aria-label="Scroll to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
 
-  // Form
-  function handleSubmit(e) {
-    e.preventDefault();
-    document.getElementById('form-success').style.display = 'block';
-    e.target.reset();
-    setTimeout(() => { document.getElementById('form-success').style.display = 'none'; }, 5000);
-  }
+<!-- External JavaScript (loaded at end of body for DOM readiness) -->
+<script src="main.js"></script>
 
-  // Hamburger – simple scroll-to-contact
-  document.querySelector('.hamburger').addEventListener('click', () => {
-    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-  });
-</script>
 </body>
 </html>
